@@ -1,0 +1,28 @@
+@startuml
+
+class membershipPlan {
+    - name : String
+    - monthlyFee : Number
+    - maxSlots : Number
+    - availableSlots : Number
+    - {static} totalPlanTypes : Number
+    + constructor(name, monthlyFee, maxSlots)
+    + getPlanInfo() : void
+    + {static} getTotalPlanTypes() : number 
+}
+
+class gymMember {
+    - name : String
+    - email : String
+    - activePlan : membershipPlan
+    + constructor(name, email)
+    + displayMemberInfo() : void
+    + subscribe(plan) : void
+    + upgradePlan(plan) : void
+    + downgradePlan(plan) : void
+    + cancelSubscription() : void
+}
+
+gymMember --> membershipPlan : subscribes to
+
+@enduml
