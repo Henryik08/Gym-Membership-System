@@ -10,7 +10,7 @@ class membershipPlan {
 
     getPlanInfo(){
         console.log(
-            `Plan: ${this.name} | Monthly Fee: $${this.monthlyFee}/month | Max Slots: ${this.maxSlots}`
+            `Plan: ${this.name} | Monthly Fee: $${this.monthlyFee}/month | Slots: ${this.availableSlots}/${this.maxSlots} available`
         );
     }
 
@@ -122,11 +122,20 @@ subscriber4.subscribe(basicPlan);
 // Upgrading Plans & Cancelling Plans
 console.log('\n============ Upgrades, Downgrades & Cancellations ============');
 subscriber1.upgradePlan(premiumPlan);     //valid ugrade
-subscriber3.upgradePlan(basicPlan);       //invalid - not an upgrade
+subscriber3.upgradePlan(vipPlan);       //invalid - not an upgrade
 subscriber2.downgradePlan(basicPlan);     //valid downgrade
 subscriber1.downgradePlan(vipPlan);       //invalid - not a downgrade
 subscriber4.cancelSubscription();         //valid cancellation
 subscriber4.cancelSubscription();         //invalid - no active plan to cancel
+
+
+// Updated Plan Information
+console.log('\n============ UPDATED PLAN INFO ============');
+basicPlan.getPlanInfo();
+console.log('------------------------------------------');
+premiumPlan.getPlanInfo();
+console.log('------------------------------------------');
+vipPlan.getPlanInfo();
 
 
 // Final Subscriber Status
